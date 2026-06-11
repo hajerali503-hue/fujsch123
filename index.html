@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUJSCH123 — Lab Equipment Requests | Al Fujairah Girls School Cycle 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal-400: #1D9E75; --navy: #0B1D35; --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12); --accent: #1D9E75;
+      --accent-glow: rgba(29,158,117,0.18); --text-primary: #F0F6FF;
+      --text-secondary: rgba(240,246,255,0.65); --text-muted: rgba(240,246,255,0.38);
+      --danger: #E24B4A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; background: var(--navy); color: var(--text-primary); min-height: 100vh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: 0; background-image: linear-gradient(rgba(29,158,117,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(29,158,117,0.04) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+    body::after { content: ''; position: fixed; top: -200px; right: -200px; width: 600px; height: 600px; z-index: 0; background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%); pointer-events: none; }
+    .orb-bottom { position: fixed; bottom: -300px; left: -200px; width: 700px; height: 700px; z-index: 0; background: radial-gradient(circle, rgba(11,29,53,0.8) 0%, rgba(29,158,117,0.06) 60%, transparent 80%); pointer-events: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; background: rgba(11,29,53,0.75); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: white; letter-spacing: -0.5px; }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
+    .nav-tag { font-size: 11px; color: var(--accent); font-family: 'DM Mono', monospace; background: var(--accent-glow); padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(29,158,117,0.3); }
+    .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7rem 2rem 4rem; text-align: center; }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--accent); opacity: 0.5; }
+    .hero-heading { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; max-width: 900px; }
+    .hero-heading em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.05rem; color: var(--text-secondary); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; }
+    .hero-stats { display: flex; gap: 2.5rem; margin-bottom: 3.5rem; flex-wrap: wrap; justify-content: center; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); }
+    .stat-label { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+    .stat-divider { width: 1px; background: var(--glass-border); align-self: stretch; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: white; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: 50px; text-decoration: none; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(29,158,117,0.35); }
+    .hero-cta svg { width: 18px; height: 18px; }
+    .section { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2.5px; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
+    .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 2.5rem; }
+    .glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2.5rem; backdrop-filter: blur(8px); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.2px; }
+    input, select, textarea { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 10px; padding: 11px 14px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: var(--text-primary); outline: none; transition: border-color 0.2s, background 0.2s; width: 100%; }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: rgba(29,158,117,0.05); }
+    select option { background: var(--navy); color: var(--text-primary); }
+    textarea { min-height: 110px; resize: vertical; }
+    .priority-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .priority-option { position: relative; }
+    .priority-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .priority-option label { display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 10px; padding: 14px 10px; cursor: pointer; text-align: center; transition: border-color 0.2s, background 0.2s; text-transform: none; letter-spacing: 0; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--text-secondary); }
+    .priority-option .p-icon { font-size: 20px; margin-bottom: 4px; }
+    .priority-option input:checked + label { border-color: var(--accent); background: var(--accent-glow); color: var(--text-primary); }
+    .submit-btn { width: 100%; background: var(--accent); color: white; border: none; border-radius: 12px; padding: 14px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 1.5rem; transition: transform 0.15s, opacity 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .submit-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 1rem; font-family: 'DM Mono', monospace; }
+    .steps { display: flex; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap; }
+    .step { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+    .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; flex-shrink: 0; }
+    .step-sep { color: var(--glass-border); font-size: 18px; }
+    .success-state { display: none; text-align: center; padding: 3rem 2rem; }
+    .success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-glow); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 30px; }
+    .success-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .success-sub { color: var(--text-secondary); font-size: 14px; line-height: 1.7; max-width: 380px; margin: 0 auto 2rem; }
+    .ref-code { font-family: 'DM Mono', monospace; font-size: 13px; background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.3); padding: 10px 20px; border-radius: 8px; color: var(--accent); display: inline-block; margin-bottom: 1.5rem; }
+    .github-link-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); border-radius: 10px; padding: 10px 20px; color: var(--text-primary); text-decoration: none; font-size: 13px; margin-bottom: 1.5rem; transition: border-color 0.2s; }
+    .github-link-btn:hover { border-color: var(--accent); }
+    .reset-btn { background: transparent; border: 1px solid var(--glass-border); border-radius: 8px; padding: 9px 22px; color: var(--text-secondary); font-family: 'Space Grotesk', sans-serif; font-size: 13px; cursor: pointer; transition: border-color 0.2s; }
+    .reset-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .info-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 4rem; }
+    .info-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.4rem 1.2rem; }
+    .info-card-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-glow); border: 1px solid rgba(29,158,117,0.25); display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; font-size: 18px; }
+    .info-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .info-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--glass-border); padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-left { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .footer-right { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); text-align: right; }
+    .footer-right a { color: var(--accent); text-decoration: none; }
+    .sig { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; margin-top: 6px; }
+    .data-notice { background: rgba(29,158,117,0.06); border: 1px solid rgba(29,158,117,0.2); border-radius: 12px; padding: 1.2rem 1.5rem; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 2rem; }
+    .data-notice p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .data-notice strong { color: var(--text-primary); }
+    .token-setup { background: rgba(255,193,7,0.06); border: 1px solid rgba(255,193,7,0.25); border-radius: 12px; padding: 1.2rem 1.5rem; margin-bottom: 2rem; }
+    .token-setup p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+    .token-setup strong { color: #FAC775; }
+    .token-input-row { display: flex; gap: 10px; align-items: center; }
+    .token-input-row input { flex: 1; font-family: 'DM Mono', monospace; font-size: 12px; }
+    .token-save-btn { background: #FAC775; color: #411402; border: none; border-radius: 8px; padding: 10px 18px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .token-status { font-size: 12px; margin-top: 8px; font-family: 'DM Mono', monospace; }
+    .token-status.ok { color: var(--accent); }
+    .token-status.err { color: var(--danger); }
+    input.error, select.error, textarea.error { border-color: var(--danger) !important; }
+    .err-msg { font-size: 11px; color: var(--danger); margin-top: 2px; font-family: 'DM Mono', monospace; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s, transform 0.5s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .info-cards { grid-template-columns: 1fr; }
+      .priority-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      nav { padding: 0.9rem 1.2rem; }
+      .section { padding: 3rem 1.2rem; }
+      .token-input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="orb-bottom"></div>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">FUJ</div>
+    <span class="nav-title">FUJSCH123</span>
+  </a>
+  <span class="nav-tag">Al Fujairah Girls School · Cycle 2</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Laboratory Equipment Portal</div>
+  <h1 class="hero-heading">Request <em>Special Lab</em><br>Equipment, Precisely.</h1>
+  <p class="hero-sub">A streamlined system for students and staff at Al Fujairah Girls School — Cycle 2 to submit special laboratory equipment requests with full traceability.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-value">24h</div><div class="stat-label">Avg. Response</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-value">100%</div><div class="stat-label">Tracked</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-value">GitHub</div><div class="stat-label">Powered</div></div>
+  </div>
+  <a href="#request" class="hero-cta">
+    Submit a Request
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<div class="section" style="padding-top:0">
+  <div class="info-cards reveal">
+    <div class="info-card"><div class="info-card-icon">🧪</div><h3>Special Equipment</h3><p>Request microscopes, centrifuges, titration sets, electrophoresis units, and more.</p></div>
+    <div class="info-card"><div class="info-card-icon">📋</div><h3>Fully Tracked</h3><p>Every request is stored as a GitHub Issue — transparent, searchable, and version-controlled.</p></div>
+    <div class="info-card"><div class="info-card-icon">🔔</div><h3>Status Updates</h3><p>Lab coordinators review and respond directly through the GitHub repository pipeline.</p></div>
+  </div>
+
+  <div id="request">
+    <div class="section-label">New Request</div>
+    <h2 class="section-title">Equipment Request Form</h2>
+
+    <!-- TOKEN SETUP BOX -->
+    <div class="token-setup reveal" id="tokenSetup">
+      <p>🔑 <strong>One-time setup:</strong> Paste your GitHub Personal Access Token below to enable real submissions. This is stored only in your browser and never sent anywhere except GitHub directly.</p>
+      <div class="token-input-row">
+        <input type="password" id="ghToken" placeholder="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" autocomplete="off" />
+        <button class="token-save-btn" onclick="saveToken()">Save Token</button>
+      </div>
+      <div class="token-status" id="tokenStatus"></div>
+    </div>
+
+    <div class="data-notice reveal">
+      <div style="font-size:18px;margin-top:1px;flex-shrink:0">🔗</div>
+      <div>
+        <p><strong>Where is your data stored?</strong> All submissions are saved as <strong>GitHub Issues</strong> in the repository <code style="color:var(--accent);background:var(--accent-glow);padding:2px 6px;border-radius:4px;">fujsch123/lab-requests</code> on GitHub. Every request is permanently logged, searchable, and auditable by the school's lab coordinator.</p>
+      </div>
+    </div>
+
+    <div class="glass-card reveal">
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><span>Your Info</span></div>
+        <span class="step-sep">›</span>
+        <div class="step"><div class="step-num">2</div><span>Equipment Details</span></div>
+        <span class="step-sep">›</span>
+        <div class="step"><div class="step-num">3</div><span>Confirm</span></div>
+      </div>
+
+      <form id="reqForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">Full Name *</label>
+            <input type="text" id="fname" placeholder="e.g. Fatima Al-Mansouri" required />
+            <span class="err-msg" id="fname-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="role">Role *</label>
+            <select id="role" required>
+              <option value="">— Select —</option>
+              <option value="Student">Student</option>
+              <option value="Teacher / Lab Coordinator">Teacher / Lab Coordinator</option>
+              <option value="School Administration">School Administration</option>
+            </select>
+            <span class="err-msg" id="role-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="grade">Class / Grade</label>
+            <select id="grade">
+              <option value="">— Select —</option>
+              <option>Grade 5</option><option>Grade 6</option><option>Grade 7</option>
+              <option>Grade 8</option><option>Grade 9</option><option>N/A (Staff)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject / Lab Type *</label>
+            <select id="subject" required>
+              <option value="">— Select —</option>
+              <option>Biology</option><option>Chemistry</option><option>Physics</option>
+              <option>Environmental Science</option><option>General Science</option><option>Other</option>
+            </select>
+            <span class="err-msg" id="subject-err"></span>
+          </div>
+          <div class="form-group full">
+            <label for="equip">Equipment Name(s) *</label>
+            <input type="text" id="equip" placeholder="e.g. Digital Microscope, pH Meter, Centrifuge" required />
+            <span class="err-msg" id="equip-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="qty">Quantity Needed *</label>
+            <input type="number" id="qty" min="1" max="99" placeholder="1" required />
+            <span class="err-msg" id="qty-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="dateNeeded">Date Needed By *</label>
+            <input type="date" id="dateNeeded" required />
+            <span class="err-msg" id="date-err"></span>
+          </div>
+          <div class="form-group full">
+            <label>Priority Level *</label>
+            <div class="priority-grid">
+              <div class="priority-option">
+                <input type="radio" name="priority" id="p-low" value="Low" />
+                <label for="p-low"><span class="p-icon">🟢</span><strong>Low</strong><span style="font-size:11px;color:var(--text-muted)">Flexible timeline</span></label>
+              </div>
+              <div class="priority-option">
+                <input type="radio" name="priority" id="p-med" value="Medium" checked />
+                <label for="p-med"><span class="p-icon">🟡</span><strong>Medium</strong><span style="font-size:11px;color:var(--text-muted)">Within a week</span></label>
+              </div>
+              <div class="priority-option">
+                <input type="radio" name="priority" id="p-high" value="High / Urgent" />
+                <label for="p-high"><span class="p-icon">🔴</span><strong>Urgent</strong><span style="font-size:11px;color:var(--text-muted)">Immediate need</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="purpose">Purpose / Justification *</label>
+            <textarea id="purpose" placeholder="Describe the experiment or activity this equipment is needed for." required></textarea>
+            <span class="err-msg" id="purpose-err"></span>
+          </div>
+          <div class="form-group">
+            <label for="budget">Estimated Budget (AED)</label>
+            <input type="number" id="budget" placeholder="e.g. 500" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="email">Contact Email *</label>
+            <input type="email" id="email" placeholder="your@email.com" required />
+            <span class="err-msg" id="email-err"></span>
+          </div>
+          <div class="form-group full">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" placeholder="Any supplier preferences, safety considerations, or additional context…" style="min-height:80px;"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Submit Equipment Request
+        </button>
+        <p class="form-note" id="formNote">★ Submissions are saved to GitHub Issues · fujsch123/lab-requests</p>
+      </form>
+
+      <div class="success-state" id="successState">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Request Submitted!</h2>
+        <p class="success-sub">Your equipment request has been saved as a GitHub Issue and will be reviewed by the lab coordinator within 24 hours.</p>
+        <div class="ref-code" id="refCode">REF: FUJSCH-0000</div><br/>
+        <a class="github-link-btn" id="issueLink" href="#" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.137 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
+          View Issue on GitHub
+        </a><br/>
+        <button class="reset-btn" onclick="resetForm()">Submit Another Request</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">
+    <strong>FUJSCH123</strong> — Laboratory Equipment Request System<br/>
+    <span style="font-size:12px;color:var(--text-muted);">Al Fujairah Girls School · Cycle 2 · Emirate of Fujairah, UAE</span>
+    <div class="sig">Designed &amp; Built by <strong style="color:var(--accent)">Hajer Alabdouli</strong></div>
+  </div>
+  <div class="footer-right">
+    Data stored on<br/>
+    <a href="https://github.com/fujsch123/lab-requests" target="_blank">github.com/fujsch123/lab-requests</a><br/>
+    <span style="margin-top:4px;display:block;">© 2025 All rights reserved</span>
+  </div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const obs = new IntersectionObserver(els => els.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── MIN DATE ──
+  document.getElementById('dateNeeded').min = new Date().toISOString().split('T')[0];
+
+  // ── TOKEN MANAGEMENT ──
+  // Token is stored ONLY in localStorage on the user's own browser
+  const GITHUB_OWNER = 'fujsch123';
+  const GITHUB_REPO  = 'lab-requests';
+
+  function saveToken() {
+    const t = document.getElementById('ghToken').value.trim();
+    if (!t.startsWith('ghp_') && !t.startsWith('github_pat_')) {
+      document.getElementById('tokenStatus').textContent = '✗ That does not look like a valid token. It should start with ghp_';
+      document.getElementById('tokenStatus').className = 'token-status err';
+      return;
+    }
+    localStorage.setItem('gh_fujsch_token', t);
+    document.getElementById('tokenStatus').textContent = '✓ Token saved in your browser. You can now submit requests!';
+    document.getElementById('tokenStatus').className = 'token-status ok';
+    document.getElementById('ghToken').value = '';
+  }
+
+  // Show setup box only if token not yet saved
+  window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('gh_fujsch_token')) {
+      document.getElementById('tokenSetup').style.display = 'none';
+    }
+  });
+
+  // ── VALIDATION ──
+  function validate() {
+    let ok = true;
+    const rules = [
+      { id: 'fname',      errId: 'fname-err',   msg: 'Full name is required.' },
+      { id: 'role',       errId: 'role-err',    msg: 'Please select your role.' },
+      { id: 'subject',    errId: 'subject-err', msg: 'Please select a subject.' },
+      { id: 'equip',      errId: 'equip-err',   msg: 'Equipment name is required.' },
+      { id: 'qty',        errId: 'qty-err',     msg: 'Quantity must be at least 1.' },
+      { id: 'dateNeeded', errId: 'date-err',    msg: 'Please select a date.' },
+      { id: 'purpose',    errId: 'purpose-err', msg: 'Purpose/justification is required.' },
+    ];
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      const err = document.getElementById(r.errId);
+      if (!el.value.trim()) { el.classList.add('error'); err.textContent = r.msg; ok = false; }
+      else { el.classList.remove('error'); err.textContent = ''; }
+    });
+    const emailEl = document.getElementById('email');
+    const emailErr = document.getElementById('email-err');
+    if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+      emailEl.classList.add('error'); emailErr.textContent = 'Valid email is required.'; ok = false;
+    } else { emailEl.classList.remove('error'); emailErr.textContent = ''; }
+    return ok;
+  }
+
+  // ── FORM SUBMIT ──
+  document.getElementById('reqForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const token = localStorage.getItem('gh_fujsch_token');
+    if (!token) {
+      alert('Please enter and save your GitHub token first (see the yellow box above the form).');
+      document.getElementById('tokenSetup').style.display = 'block';
+      document.getElementById('tokenSetup').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Submitting…';
+    btn.disabled = true;
+
+    const priority = document.querySelector('input[name="priority"]:checked')?.value || 'Medium';
+    const refNum   = 'FUJSCH-' + String(Math.floor(Math.random() * 9000) + 1000);
+    const dateStr  = new Date().toLocaleDateString('en-AE', { year:'numeric', month:'long', day:'numeric' });
+
+    const issueTitle = `[${priority.toUpperCase()}] ${document.getElementById('equip').value} — ${document.getElementById('fname').value}`;
+
+    const issueBody = `## 📋 Equipment Request — \`${refNum}\`
+**Submitted:** ${dateStr}
+
+| Field | Value |
+|---|---|
+| **Requester** | ${document.getElementById('fname').value} |
+| **Role** | ${document.getElementById('role').value} |
+| **Grade / Class** | ${document.getElementById('grade').value || 'N/A'} |
+| **Subject** | ${document.getElementById('subject').value} |
+| **Equipment** | ${document.getElementById('equip').value} |
+| **Quantity** | ${document.getElementById('qty').value} |
+| **Date Needed By** | ${document.getElementById('dateNeeded').value} |
+| **Priority** | ${priority} |
+| **Est. Budget (AED)** | ${document.getElementById('budget').value || '—'} |
+| **Contact Email** | ${document.getElementById('email').value} |
+
+### Purpose / Justification
+${document.getElementById('purpose').value}
+
+### Additional Notes
+${document.getElementById('notes').value || '—'}
+
+---
+*Submitted via FUJSCH123 Portal · Al Fujairah Girls School Cycle 2*
+*Built by Hajer Alabdouli*`;
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `token ${token}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/vnd.github+json'
+        },
+        body: JSON.stringify({
+          title: issueTitle,
+          body: issueBody,
+          labels: [priority === 'High / Urgent' ? 'urgent' : priority.toLowerCase()]
+        })
+      });
+
+      if (res.status === 201) {
+        const data = await res.json();
+        document.getElementById('refCode').textContent = 'REF: ' + refNum;
+        document.getElementById('issueLink').href = data.html_url;
+        document.getElementById('reqForm').style.display = 'none';
+        document.getElementById('successState').style.display = 'block';
+      } else if (res.status === 401) {
+        alert('❌ Token is invalid or expired. Please enter a new token in the setup box.');
+        localStorage.removeItem('gh_fujsch_token');
+        document.getElementById('tokenSetup').style.display = 'block';
+        document.getElementById('tokenSetup').scrollIntoView({ behavior: 'smooth' });
+      } else if (res.status === 404) {
+        alert('❌ Repository not found. Make sure "lab-requests" repo exists under your GitHub account.');
+      } else {
+        const err = await res.json();
+        alert('❌ GitHub error: ' + (err.message || res.status));
+      }
+    } catch (err) {
+      alert('❌ Network error. Please check your internet connection and try again.\n\n' + err.message);
+    }
+
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Submit Equipment Request';
+    btn.disabled = false;
+  });
+
+  function resetForm() {
+    document.getElementById('reqForm').reset();
+    document.getElementById('reqForm').style.display = 'block';
+    document.getElementById('successState').style.display = 'none';
+  }
+</script>
+</body>
+</html>
